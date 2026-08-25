@@ -1,0 +1,7 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    # The function filesystem is read-only apart from /tmp, and each
+    # invocation is isolated — there is no session to keep.
+    session: false
+    php_errors:
+        log: true

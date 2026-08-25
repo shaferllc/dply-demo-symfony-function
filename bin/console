@@ -1,0 +1,19 @@
+#!/usr/bin/env php
+<?php
+
+use App\Kernel;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
+use Symfony\Component\Console\Input\ArgvInput;
+use Symfony\Component\Dotenv\Dotenv;
+
+require dirname(__DIR__).'/vendor/autoload.php';
+
+(new Dotenv())->bootEnv(dirname(__DIR__).'/.env');
+
+$input = new ArgvInput();
+$kernel = new Kernel(
+    $input->getParameterOption(['--env', '-e'], $_SERVER['APP_ENV'] ?? 'prod', true),
+    (bool) $input->hasParameterOption(['--no-debug'], true) === false && ($_SERVER['APP_DEBUG'] ?? false),
+);
+
+exit((new Application($kernel))->run($input));
